@@ -6,23 +6,24 @@
 	"type": "module",
 	"scripts": {
 		"predeploy": "pnpm check",
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev",
-		"start": "wrangler dev",
+		"deploy": "cf deploy",
+		"build": "cf build",
+		"dev": "cf dev",
+		"start": "cf dev",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"typecheck": "tsc --noEmit && tsc --project test/tsconfig.json --noEmit",
+		"typecheck": "cf workers types && tsc --noEmit && tsc --project test/tsconfig.json --noEmit",
 		"check": "pnpm format:check && pnpm typecheck && pnpm test",
-		"cf-typegen": "wrangler types",
-		"cf-typegen:check": "wrangler types --check"
+		"cf-typegen": "cf workers types"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "^1.8.3",
+		"@cloudflare/vitest-plugin": "^1.11.1",
+		"cf": "^1.0.0",
 		"prettier": "^3.10.1",
 		"typescript": "^7.0.2",
 		"vitest": "~5.1.0",
-		"wrangler": "^4.163.0"
+		"wrangler": "^4.172.1"
 	}
 }

@@ -53,7 +53,7 @@ history. Do not send passwords, bearer tokens, or other secrets through the
 Worker.
 
 Automatic Cloudflare invocation logs are disabled and query-string redaction is
-enabled in `wrangler.jsonc` so request queries are not written to Workers
+enabled in `cloudflare.config.ts` so request queries are not written to Workers
 observability data.
 
 ## Development
@@ -70,11 +70,12 @@ Available scripts:
 
 - `pnpm format` formats the repository with Prettier.
 - `pnpm format:check` verifies formatting with Prettier.
+- `pnpm build` builds the Worker with the Cloudflare CLI (`cf`).
 - `pnpm test` runs the test suite once.
 - `pnpm test:watch` starts Vitest in watch mode.
-- `pnpm typecheck` checks Worker and test TypeScript projects.
+- `pnpm typecheck` generates Worker types and checks TypeScript projects.
 - `pnpm check` runs formatting, type checking, and tests.
-- `pnpm deploy` checks the project before deploying with Wrangler.
+- `pnpm deploy` checks the project before deploying with `cf`.
 
 Pushes to `main` deploy automatically to Cloudflare after the CI checks pass.
 

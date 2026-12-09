@@ -1,8 +1,8 @@
 {
 	"extends": "../tsconfig.json",
 	"compilerOptions": {
-		"types": ["../worker-configuration.d.ts"]
+		"types": ["../.cloudflare/types/index.d.ts"]
 	},
-	"include": ["./**/*.ts", "../vitest.config.mts", "../worker-configuration.d.ts"],
+	"include": ["./**/*.ts", "../vitest.config.mts", "../.cloudflare/types/index.d.ts"],
 	"exclude": []
 }

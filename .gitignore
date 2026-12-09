@@ -1,7 +1,8 @@
 # Dependencies
 node_modules/
 
-# Wrangler & Cloudflare
+# Cloudflare & Wrangler
+.cloudflare/
 .wrangler/
 .dev.vars*
 
